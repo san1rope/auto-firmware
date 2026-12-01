@@ -1,0 +1,6 @@
+aiohttp~=3.14.5
+playwright~=1.64.0
+dronecan~=1.0.27
+pymavlink~=2.4.50
+playwright-stealth~=2.0.3
+psutil~=7.2.2

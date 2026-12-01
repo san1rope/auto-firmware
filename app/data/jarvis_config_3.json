@@ -1,0 +1,159 @@
+{
+  "wan_settings": {
+    "1": {
+      "is_connection_static": false,
+      "ip_address": "192.168.0.99",
+      "subnet_mask": "255.255.255.0",
+      "gateway": "192.168.0.1",
+      "primary_dns": "192.168.0.1",
+      "secondary_dns": ""
+    }
+  },
+  "dhcp_server_settings": {
+    "is_enable": true,
+    "ip_start": "192.168.4.100",
+    "ip_end": "192.168.4.250",
+    "lease_time": 5,
+    "gateway": "192.168.4.1",
+    "primary_dns": "1.1.1.1",
+    "secondary_dns": "1.1.1.1"
+  },
+  "services": {
+    "netbird": {
+      "enabled": true,
+      "system": {
+        "name": "NetBird",
+        "config_path": "netbird/config.json"
+      },
+      "ui_settings": {
+        "setup_key": "",
+        "preshared_key": "",
+        "server_address": "https://api.netbird.io:443",
+        "mtu": 1280
+      }
+    },
+    "mavlink-router": {
+      "enabled": true,
+      "system": {
+        "name": "Mavlink-router",
+        "config_path": "/etc/mavlink-router/main.conf"
+      },
+      "ui_settings": {
+        "internal_listening_port": "14550",
+        "wan_destination_ip": "192.168.88.22",
+        "lan_destination_ip": "192.168.4.201",
+        "destination_port": "14550",
+        "uart_baudrate": 921600,
+        "general": {
+          "ReportStats": false,
+          "DebugLogLevel": "",
+          "DeDuplicationPeriod": 0,
+          "TcpServerPort": 5760
+        },
+        "endpoints": [
+          {
+            "type": "uart",
+            "name": "uart",
+            "enabled": true,
+            "can_be_deleted": false,
+            "device": "/dev/ttyAMA2",
+            "baud": 921600
+          },
+          {
+            "type": "udp",
+            "name": "alpha",
+            "enabled": true,
+            "can_be_deleted": true,
+            "mode": "Server",
+            "address": "0.0.0.0",
+            "port": 14550
+          },
+          {
+            "type": "udp",
+            "name": "endpoint_2",
+            "enabled": true,
+            "can_be_deleted": true,
+            "mode": "Normal",
+            "address": "192.168.4.222",
+            "port": 14550
+          },
+          {
+            "type": "udp",
+            "name": "endpoint_3",
+            "enabled": true,
+            "can_be_deleted": true,
+            "mode": "Normal",
+            "address": "192.168.88.213",
+            "port": 14550
+          }
+        ]
+      }
+    },
+    "duckdns": {
+      "enabled": false,
+      "system": {
+        "name": "DuckDNS"
+      },
+      "ui_settings": {
+        "domains": "",
+        "token": "",
+        "ipv4": "",
+        "ipv6": "",
+        "interval": 300
+      }
+    },
+    "hmarka": {
+      "enabled": false,
+      "system": {
+        "name": "Hmarka",
+        "config_path": "/etc/platform-config/hmarka.ini",
+        "image_name": "",
+        "image_tag": ""
+      },
+      "ui_settings": {}
+    },
+    "wireguard": {
+      "enabled": false,
+      "system": {
+        "name": "WireGuard"
+      },
+      "ui_settings": {
+        "mode": "server",
+        "private_key": "",
+        "public_key": "",
+        "listen_port": 51820,
+        "address": "10.0.0.1/24, fd00::1/64",
+        "dns": "1.1.1.1, 2606:4700:4700::1111",
+        "mtu": "1280",
+        "post_up": "iptables -A FORWARD -i %1 -j ACCEPT; iptables -A FORWARD -o wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth+ -j MASQUERADE",
+        "post_down": "iptables -D FORWARD -i %1 -j ACCEPT; iptables -D FORWARD -o wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth+ -j MASQUERADE",
+        "peers": [
+          {
+            "name": "",
+            "public_key": "",
+            "allowed_ips": "10.0.0.2/32, fd00::2/128",
+            "endpoint": "",
+            "persistent_keepalive": 25
+          }
+        ]
+      }
+    },
+    "docker_manager": {
+      "version": 1,
+      "apps": []
+    }
+  },
+  "lan_settings": {
+    "gateway": "192.168.4.1",
+    "devices": []
+  },
+  "qos_settings": {
+    "is_enable": true,
+    "rules": []
+  },
+  "firewall": {
+    "port_forwarding_settings": {
+      "rules": []
+    }
+  }
+}
